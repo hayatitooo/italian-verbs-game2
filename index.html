@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <title>🍕Italian verbs🍕</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 700px;
+            width: 100%;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .progress {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+            font-size: 1.1em;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .start-screen {
+            text-align: center;
+        }
+
+        .tab-navigation {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .tab-button {
+            flex: 1;
+            padding: 15px;
+            background: transparent;
+            color: #666;
+            border: none;
+            border-bottom: 3px solid transparent;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: none;
+        }
+
+        .tab-button:hover {
+            color: #667eea;
+            transform: none;
+        }
+
+        .tab-button.active {
+            color: #667eea;
+            border-bottom-color: #667eea;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .start-screen h2 {
+            color: #667eea;
+            font-size: 2em;
+            margin-bottom: 20px;
+        }
+
+        .start-screen p {
+            color: #666;
+            font-size: 1.2em;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .difficulty-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            max-width: 300px;
+            margin: 0 auto;
+        }
+
+        .difficulty-btn {
+            padding: 20px;
+            font-size: 1.3em;
+            border-radius: 15px;
+        }
+
+        .difficulty-btn.easy {
+            background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+        }
+
+        .difficulty-btn.normal {
+            background: linear-gradient(135deg, #2196F3 0%, #1976D2 100%);
+        }
+
+        .difficulty-btn.hard {
+            background: linear-gradient(135deg, #f44336 0%, #d32f2f 100%);
+        }
+
+        .verb-list-container {
+            text-align: left;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .verb-category {
+            margin-bottom: 30px;
+        }
+
+        .verb-category h3 {
+            color: #667eea;
+            font-size: 1.5em;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #667eea;
+        }
+
+        .verb-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .verb-item {
+            background: #f8f9fa;
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-size: 0.95em;
+        }
+
+        .verb-italian {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .verb-english {
+            color: #666;
+            font-size: 0.9em;
+            margin-top: 3px;
+        }
+
+        .input-with-prefix {
+            display: flex;
+            align-items: center;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .input-with-prefix:focus-within {
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .input-with-prefix.correct {
+            border-color: #28a745;
+            background-color: #d4edda;
+        }
+
+        .input-with-prefix.incorrect {
+            border-color: #dc3545;
+            background-color: #f8d7da;
+        }
+
+        .prefix {
+            padding: 15px;
+            background: #f8f9fa;
+            color: #667eea;
+            font-weight: 600;
+            font-size: 1.2em;
+            border-right: 2px solid #ddd;
+        }
+
+        .quiz-screen {
+            display: none;
+        }
+
+        .question-box {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .question-number {
+            color: #764ba2;
+            font-weight: 600;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+
+        .italian-verb {
+            font-size: 3em;
+            color: #667eea;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+
+        .input-group {
+            margin: 30px 0;
+        }
+
+        .input-group label {
+            display: block;
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.2em;
+            border: none;
+            background: transparent;
+        }
+
+        .input-group input:focus {
+            outline: none;
+        }
+
+        .input-group input.correct {
+            background-color: transparent;
+        }
+
+        .input-group input.incorrect {
+            background-color: transparent;
+        }
+
+        .feedback {
+            display: none;
+            margin-top: 30px;
+            padding: 25px;
+            border-radius: 15px;
+            animation: slideIn 0.4s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .feedback.correct {
+            display: block;
+            background: #d4edda;
+            border: 2px solid #28a745;
+        }
+
+        .feedback.incorrect {
+            display: block;
+            background: #f8d7da;
+            border: 2px solid #dc3545;
+        }
+
+        .feedback-icon {
+            font-size: 3em;
+            margin-bottom: 10px;
+        }
+
+        .correct-answer {
+            font-size: 1.3em;
+            font-weight: 600;
+            color: #333;
+            margin: 15px 0;
+        }
+
+        .example {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 15px;
+            text-align: left;
+        }
+
+        .example-italian {
+            font-style: italic;
+            color: #667eea;
+            font-size: 1.1em;
+            margin-bottom: 8px;
+        }
+
+        .example-english {
+            color: #666;
+            font-size: 1em;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        button:disabled:hover {
+            transform: none;
+        }
+
+        button.secondary {
+            background: white;
+            color: #667eea;
+            border: 2px solid #667eea;
+            box-shadow: none;
+        }
+
+        button.secondary:hover {
+            background: #f8f9fa;
+        }
+
+        .result-screen {
+            display: none;
+            text-align: center;
+        }
+
+        .score-display {
+            font-size: 5em;
+            font-weight: bold;
+            color: #667eea;
+            margin: 30px 0;
+        }
+
+        .score-message {
+            font-size: 1.5em;
+            color: #333;
+            margin-bottom: 30px;
+        }
+
+        .score-details {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+
+        .score-details p {
+            font-size: 1.2em;
+            color: #666;
+            margin: 10px 0;
+        }
+
+        @media (max-width: 600px) {
+            .header h1 {
+                font-size: 2em;
+            }
+
+            .italian-verb {
+                font-size: 2.5em;
+            }
+
+            .score-display {
+                font-size: 3.5em;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            button {
+                width: 100%;
+            }
+
+            .content {
+                padding: 20px;
+            }
+
+            .card {
+                padding: 30px 20px;
+            }
+
+            .tab-button {
+                font-size: 1em;
+                padding: 12px;
+            }
+
+            .verb-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .difficulty-buttons {
+                width: 100%;
+            }
+
+            .input-group input {
+                font-size: 16px; /* iOS対策：16px以上でズーム防止 */
+            }
+
+            .prefix {
+                padding: 12px;
+                font-size: 1.1em;
+            }
+
+            .feedback {
+                padding: 20px;
+            }
+
+            .example {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🍕Italian verbs🍕</h1>
+            <div class="progress">
+                <span>Domanda: <span id="current-question">0</span> / 10</span>
+                <span>Punteggio: <span id="current-score">0</span></span>
+            </div>
+        </div>
+
+        <div class="content">
+            <!-- スタート画面 -->
+            <div class="start-screen" id="start-screen">
+                <div class="tab-navigation">
+                    <button class="tab-button active" onclick="switchTab('play')">Gioca</button>
+                    <button class="tab-button" onclick="switchTab('practice')">Pratica</button>
+                </div>
+
+                <!-- ゲームタブ -->
+                <div class="tab-content active" id="play-tab">
+                    <h2>Benvenuto!</h2>
+                    <p>
+                        Traduci i verbi italiani in inglese.<br>
+                        Scegli il livello di difficoltà.<br>
+                        Buona fortuna!
+                    </p>
+                    <div class="difficulty-buttons">
+                        <button onclick="startQuiz('easy')" class="difficulty-btn easy">FACILE</button>
+                        <button onclick="startQuiz('normal')" class="difficulty-btn normal">NORMALE</button>
+                        <button onclick="startQuiz('hard')" class="difficulty-btn hard">DIFFICILE</button>
+                    </div>
+                </div>
+
+                <!-- 練習タブ -->
+                <div class="tab-content" id="practice-tab">
+                    <h2>Lista Verbi</h2>
+                    <p>Tutti i verbi usati in questo quiz</p>
+                    <div class="verb-list-container" id="verb-list-container">
+                        <!-- 動詞リストはJavaScriptで生成 -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- クイズ画面 -->
+            <div class="quiz-screen" id="quiz-screen">
+                <div class="question-box">
+                    <div class="question-number">Domanda <span id="question-num">1</span></div>
+                    <div class="italian-verb" id="italian-verb">andare</div>
+                </div>
+
+                <div class="input-group">
+                    <label for="answer-input">Scrivi la traduzione in inglese:</label>
+                    <div class="input-with-prefix">
+                        <span class="prefix">to</span>
+                        <input 
+                            type="text" 
+                            id="answer-input" 
+                            placeholder="es: go" 
+                            autocomplete="off"
+                        >
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button onclick="checkAnswer()" id="submit-btn">Rispondi</button>
+                </div>
+
+                <div class="feedback" id="feedback">
+                    <div class="feedback-icon" id="feedback-icon">✓</div>
+                    <div class="correct-answer" id="correct-answer"></div>
+                    <div class="example">
+                        <div class="example-italian" id="example-italian"></div>
+                        <div class="example-english" id="example-english"></div>
+                    </div>
+                    <div class="button-group">
+                        <button onclick="nextQuestion()" id="next-btn">Avanti</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 結果画面 -->
+            <div class="result-screen" id="result-screen">
+                <h2>Quiz Completato!</h2>
+                <div class="score-display" id="final-score">10/10</div>
+                <div class="score-message" id="score-message">Eccellente!</div>
+                <div class="score-details">
+                    <p>Corrette: <span id="correct-count">0</span></p>
+                    <p>Sbagliate: <span id="incorrect-count">0</span></p>
+                </div>
+                <div class="button-group">
+                    <button onclick="restartQuiz()">Riprova</button>
+                    <button class="secondary" onclick="endQuiz()">Fine</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 全動詞データベース
+        const allVerbs = [
+            // FACILE (Easy - most common verbs)
+            { italian: 'essere', english: 'be', difficulty: 'easy', example: { italian: 'Io sono italiano.', english: 'I am Italian.' }},
+            { italian: 'avere', english: 'have', difficulty: 'easy', example: { italian: 'Ho una macchina rossa.', english: 'I have a red car.' }},
+            { italian: 'fare', english: 'do', alternatives: ['make'], difficulty: 'easy', example: { italian: 'Faccio i compiti.', english: 'I do homework.' }},
+            { italian: 'andare', english: 'go', difficulty: 'easy', example: { italian: 'Vado al cinema.', english: 'I go to the cinema.' }},
+            { italian: 'venire', english: 'come', difficulty: 'easy', example: { italian: 'Vengo da Roma.', english: 'I come from Rome.' }},
+            { italian: 'dire', english: 'say', alternatives: ['tell'], difficulty: 'easy', example: { italian: 'Dico la verità.', english: 'I tell the truth.' }},
+            { italian: 'parlare', english: 'speak', alternatives: ['talk'], difficulty: 'easy', example: { italian: 'Parlo italiano.', english: 'I speak Italian.' }},
+            { italian: 'mangiare', english: 'eat', difficulty: 'easy', example: { italian: 'Mangio la pizza.', english: 'I eat pizza.' }},
+            { italian: 'bere', english: 'drink', difficulty: 'easy', example: { italian: 'Bevo acqua.', english: 'I drink water.' }},
+            { italian: 'vedere', english: 'see', difficulty: 'easy', example: { italian: 'Vedo la luna.', english: 'I see the moon.' }},
+            { italian: 'sapere', english: 'know', difficulty: 'easy', example: { italian: 'So parlare inglese.', english: 'I know how to speak English.' }},
+            { italian: 'volere', english: 'want', difficulty: 'easy', example: { italian: 'Voglio un caffè.', english: 'I want a coffee.' }},
+            { italian: 'potere', english: 'can', alternatives: ['be able to'], difficulty: 'easy', example: { italian: 'Posso aiutarti.', english: 'I can help you.' }},
+            { italian: 'dovere', english: 'must', alternatives: ['have to'], difficulty: 'easy', example: { italian: 'Devo studiare.', english: 'I must study.' }},
+            { italian: 'dare', english: 'give', difficulty: 'easy', example: { italian: 'Do un regalo.', english: 'I give a gift.' }},
+            { italian: 'stare', english: 'stay', alternatives: ['be'], difficulty: 'easy', example: { italian: 'Sto bene.', english: 'I am well.' }},
+            { italian: 'vivere', english: 'live', difficulty: 'easy', example: { italian: 'Vivo a Roma.', english: 'I live in Rome.' }},
+            { italian: 'lavorare', english: 'work', difficulty: 'easy', example: { italian: 'Lavoro ogni giorno.', english: 'I work every day.' }},
+            { italian: 'studiare', english: 'study', difficulty: 'easy', example: { italian: 'Studio l\'italiano.', english: 'I study Italian.' }},
+            { italian: 'uscire', english: 'go out', alternatives: ['exit'], difficulty: 'easy', example: { italian: 'Esco stasera.', english: 'I go out tonight.' }},
+            { italian: 'entrare', english: 'enter', alternatives: ['go in'], difficulty: 'easy', example: { italian: 'Entro in casa.', english: 'I enter the house.' }},
+            { italian: 'dormire', english: 'sleep', difficulty: 'easy', example: { italian: 'Dormo otto ore.', english: 'I sleep eight hours.' }},
+            { italian: 'capire', english: 'understand', difficulty: 'easy', example: { italian: 'Capisco tutto.', english: 'I understand everything.' }},
+            { italian: 'prendere', english: 'take', difficulty: 'easy', example: { italian: 'Prendo il treno.', english: 'I take the train.' }},
+            { italian: 'guardare', english: 'watch', alternatives: ['look at'], difficulty: 'easy', example: { italian: 'Guardo la TV.', english: 'I watch TV.' }},
+            { italian: 'ascoltare', english: 'listen', difficulty: 'easy', example: { italian: 'Ascolto musica.', english: 'I listen to music.' }},
+            { italian: 'pensare', english: 'think', difficulty: 'easy', example: { italian: 'Penso sempre a te.', english: 'I always think of you.' }},
+            { italian: 'trovare', english: 'find', difficulty: 'easy', example: { italian: 'Trovo le chiavi.', english: 'I find the keys.' }},
+            { italian: 'cercare', english: 'search', alternatives: ['look for'], difficulty: 'easy', example: { italian: 'Cerco lavoro.', english: 'I look for work.' }},
+            { italian: 'comprare', english: 'buy', difficulty: 'easy', example: { italian: 'Compro pane.', english: 'I buy bread.' }},
+            
+            // NORMALE (Normal - common but less frequent)
+            { italian: 'arrivare', english: 'arrive', difficulty: 'normal', example: { italian: 'Arrivo domani.', english: 'I arrive tomorrow.' }},
+            { italian: 'tornare', english: 'return', alternatives: ['come back'], difficulty: 'normal', example: { italian: 'Torno a casa.', english: 'I return home.' }},
+            { italian: 'restare', english: 'stay', alternatives: ['remain'], difficulty: 'normal', example: { italian: 'Resto qui.', english: 'I stay here.' }},
+            { italian: 'abitare', english: 'live', alternatives: ['reside'], difficulty: 'normal', example: { italian: 'Abito in centro.', english: 'I live downtown.' }},
+            { italian: 'pagare', english: 'pay', difficulty: 'normal', example: { italian: 'Pago il conto.', english: 'I pay the bill.' }},
+            { italian: 'portare', english: 'bring', alternatives: ['carry'], difficulty: 'normal', example: { italian: 'Porto la valigia.', english: 'I carry the suitcase.' }},
+            { italian: 'lasciare', english: 'leave', alternatives: ['let'], difficulty: 'normal', example: { italian: 'Lascio la porta aperta.', english: 'I leave the door open.' }},
+            { italian: 'aspettare', english: 'wait', difficulty: 'normal', example: { italian: 'Aspetto l\'autobus.', english: 'I wait for the bus.' }},
+            { italian: 'incontrare', english: 'meet', difficulty: 'normal', example: { italian: 'Incontro gli amici.', english: 'I meet friends.' }},
+            { italian: 'aiutare', english: 'help', difficulty: 'normal', example: { italian: 'Aiuto mia madre.', english: 'I help my mother.' }},
+            { italian: 'provare', english: 'try', difficulty: 'normal', example: { italian: 'Provo un vestito.', english: 'I try on a dress.' }},
+            { italian: 'usare', english: 'use', difficulty: 'normal', example: { italian: 'Uso il computer.', english: 'I use the computer.' }},
+            { italian: 'guidare', english: 'drive', difficulty: 'normal', example: { italian: 'Guido la macchina.', english: 'I drive the car.' }},
+            { italian: 'viaggiare', english: 'travel', difficulty: 'normal', example: { italian: 'Viaggio spesso.', english: 'I travel often.' }},
+            { italian: 'prenotare', english: 'book', alternatives: ['reserve'], difficulty: 'normal', example: { italian: 'Prenoto un tavolo.', english: 'I book a table.' }},
+            { italian: 'ordinare', english: 'order', difficulty: 'normal', example: { italian: 'Ordino una pizza.', english: 'I order a pizza.' }},
+            { italian: 'cucinare', english: 'cook', difficulty: 'normal', example: { italian: 'Cucino la pasta.', english: 'I cook pasta.' }},
+            { italian: 'chiamare', english: 'call', difficulty: 'normal', example: { italian: 'Chiamo un taxi.', english: 'I call a taxi.' }},
+            { italian: 'rispondere', english: 'answer', alternatives: ['reply'], difficulty: 'normal', example: { italian: 'Rispondo al telefono.', english: 'I answer the phone.' }},
+            { italian: 'spiegare', english: 'explain', difficulty: 'normal', example: { italian: 'Spiego la lezione.', english: 'I explain the lesson.' }},
+            { italian: 'raccontare', english: 'tell', alternatives: ['narrate'], difficulty: 'normal', example: { italian: 'Racconto una storia.', english: 'I tell a story.' }},
+            { italian: 'preparare', english: 'prepare', difficulty: 'normal', example: { italian: 'Preparo la cena.', english: 'I prepare dinner.' }},
+            { italian: 'ricordare', english: 'remember', difficulty: 'normal', example: { italian: 'Ricordo tutto.', english: 'I remember everything.' }},
+            { italian: 'dimenticare', english: 'forget', difficulty: 'normal', example: { italian: 'Dimentico sempre.', english: 'I always forget.' }},
+            { italian: 'aprire', english: 'open', difficulty: 'normal', example: { italian: 'Apro la finestra.', english: 'I open the window.' }},
+            { italian: 'chiudere', english: 'close', difficulty: 'normal', example: { italian: 'Chiudo la porta.', english: 'I close the door.' }},
+            { italian: 'sistemare', english: 'arrange', alternatives: ['tidy up'], difficulty: 'normal', example: { italian: 'Sistemo la camera.', english: 'I tidy up the room.' }},
+            { italian: 'pulire', english: 'clean', difficulty: 'normal', example: { italian: 'Pulisco la casa.', english: 'I clean the house.' }},
+            { italian: 'camminare', english: 'walk', difficulty: 'normal', example: { italian: 'Cammino nel parco.', english: 'I walk in the park.' }},
+            { italian: 'correre', english: 'run', difficulty: 'normal', example: { italian: 'Corro ogni mattina.', english: 'I run every morning.' }},
+            { italian: 'fermare', english: 'stop', difficulty: 'normal', example: { italian: 'Fermo la macchina.', english: 'I stop the car.' }},
+            { italian: 'iniziare', english: 'start', alternatives: ['begin'], difficulty: 'normal', example: { italian: 'Inizio il lavoro.', english: 'I start work.' }},
+            { italian: 'finire', english: 'finish', alternatives: ['end'], difficulty: 'normal', example: { italian: 'Finisco alle sei.', english: 'I finish at six.' }},
+            { italian: 'continuare', english: 'continue', difficulty: 'normal', example: { italian: 'Continuo a studiare.', english: 'I continue studying.' }},
+            { italian: 'decidere', english: 'decide', difficulty: 'normal', example: { italian: 'Decido domani.', english: 'I decide tomorrow.' }},
+            { italian: 'sperare', english: 'hope', difficulty: 'normal', example: { italian: 'Spero di vincere.', english: 'I hope to win.' }},
+            { italian: 'amare', english: 'love', difficulty: 'normal', example: { italian: 'Amo la musica.', english: 'I love music.' }},
+            { italian: 'odiare', english: 'hate', difficulty: 'normal', example: { italian: 'Odio aspettare.', english: 'I hate waiting.' }},
+            { italian: 'preferire', english: 'prefer', difficulty: 'normal', example: { italian: 'Preferisco il tè.', english: 'I prefer tea.' }},
+            { italian: 'giocare', english: 'play', difficulty: 'normal', example: { italian: 'Gioco a calcio.', english: 'I play soccer.' }},
+            { italian: 'visitare', english: 'visit', difficulty: 'normal', example: { italian: 'Visito Roma.', english: 'I visit Rome.' }},
+            
+            // DIFFICILE (Hard - less common or more complex)
+            { italian: 'controllare', english: 'check', alternatives: ['control'], difficulty: 'hard', example: { italian: 'Controllo il documento.', english: 'I check the document.' }},
+            { italian: 'accettare', english: 'accept', difficulty: 'hard', example: { italian: 'Accetto l\'offerta.', english: 'I accept the offer.' }},
+            { italian: 'rifiutare', english: 'refuse', alternatives: ['reject'], difficulty: 'hard', example: { italian: 'Rifiuto la proposta.', english: 'I refuse the proposal.' }},
+            { italian: 'cambiare', english: 'change', difficulty: 'hard', example: { italian: 'Cambio idea.', english: 'I change my mind.' }},
+            { italian: 'migliorare', english: 'improve', difficulty: 'hard', example: { italian: 'Miglioro ogni giorno.', english: 'I improve every day.' }},
+            { italian: 'peggiorare', english: 'worsen', alternatives: ['get worse'], difficulty: 'hard', example: { italian: 'La situazione peggiora.', english: 'The situation worsens.' }},
+            { italian: 'fermarsi', english: 'stop', difficulty: 'hard', example: { italian: 'Mi fermo qui.', english: 'I stop here.' }},
+            { italian: 'sedersi', english: 'sit down', difficulty: 'hard', example: { italian: 'Mi siedo sulla sedia.', english: 'I sit down on the chair.' }},
+            { italian: 'alzarsi', english: 'get up', alternatives: ['stand up'], difficulty: 'hard', example: { italian: 'Mi alzo presto.', english: 'I get up early.' }},
+            { italian: 'vestirsi', english: 'get dressed', difficulty: 'hard', example: { italian: 'Mi vesto velocemente.', english: 'I get dressed quickly.' }},
+            { italian: 'lavarsi', english: 'wash', difficulty: 'hard', example: { italian: 'Mi lavo le mani.', english: 'I wash my hands.' }},
+            { italian: 'svegliarsi', english: 'wake up', difficulty: 'hard', example: { italian: 'Mi sveglio alle sette.', english: 'I wake up at seven.' }},
+            { italian: 'sposarsi', english: 'get married', difficulty: 'hard', example: { italian: 'Mi sposo domani.', english: 'I get married tomorrow.' }},
+            { italian: 'divertirsi', english: 'have fun', alternatives: ['enjoy'], difficulty: 'hard', example: { italian: 'Mi diverto molto.', english: 'I have a lot of fun.' }},
+            { italian: 'rilassarsi', english: 'relax', difficulty: 'hard', example: { italian: 'Mi rilasso in vacanza.', english: 'I relax on vacation.' }},
+            { italian: 'preoccuparsi', english: 'worry', difficulty: 'hard', example: { italian: 'Mi preoccupo troppo.', english: 'I worry too much.' }},
+            { italian: 'muovere', english: 'move', difficulty: 'hard', example: { italian: 'Muovo la sedia.', english: 'I move the chair.' }},
+            { italian: 'tenere', english: 'keep', alternatives: ['hold'], difficulty: 'hard', example: { italian: 'Tengo la borsa.', english: 'I hold the bag.' }},
+            { italian: 'mettere', english: 'put', difficulty: 'hard', example: { italian: 'Metto il libro sul tavolo.', english: 'I put the book on the table.' }},
+            { italian: 'credere', english: 'believe', difficulty: 'hard', example: { italian: 'Credo in te.', english: 'I believe in you.' }},
+            { italian: 'conoscere', english: 'know', alternatives: ['be acquainted with'], difficulty: 'hard', example: { italian: 'Conosco Marco.', english: 'I know Marco.' }},
+            { italian: 'rimanere', english: 'remain', alternatives: ['stay'], difficulty: 'hard', example: { italian: 'Rimango a casa.', english: 'I remain at home.' }},
+            { italian: 'piacere', english: 'like', alternatives: ['please'], difficulty: 'hard', example: { italian: 'Mi piace la pizza.', english: 'I like pizza.' }},
+            { italian: 'leggere', english: 'read', difficulty: 'hard', example: { italian: 'Leggo un libro.', english: 'I read a book.' }},
+            { italian: 'scrivere', english: 'write', difficulty: 'hard', example: { italian: 'Scrivo una lettera.', english: 'I write a letter.' }},
+            { italian: 'perdere', english: 'lose', difficulty: 'hard', example: { italian: 'Perdo sempre le chiavi.', english: 'I always lose my keys.' }},
+            { italian: 'vincere', english: 'win', difficulty: 'hard', example: { italian: 'Vinco la gara.', english: 'I win the race.' }},
+            { italian: 'ricevere', english: 'receive', difficulty: 'hard', example: { italian: 'Ricevo un regalo.', english: 'I receive a gift.' }},
+            { italian: 'ridere', english: 'laugh', difficulty: 'hard', example: { italian: 'Rido molto.', english: 'I laugh a lot.' }},
+            { italian: 'piangere', english: 'cry', difficulty: 'hard', example: { italian: 'Piango al cinema.', english: 'I cry at the cinema.' }},
+            { italian: 'sedere', english: 'sit', difficulty: 'hard', example: { italian: 'Siedo sulla poltrona.', english: 'I sit on the armchair.' }},
+            { italian: 'rompere', english: 'break', difficulty: 'hard', example: { italian: 'Rompo il bicchiere.', english: 'I break the glass.' }},
+            { italian: 'scegliere', english: 'choose', difficulty: 'hard', example: { italian: 'Scelgo il vestito rosso.', english: 'I choose the red dress.' }},
+            { italian: 'valere', english: 'be worth', difficulty: 'hard', example: { italian: 'Vale la pena.', english: 'It is worth it.' }},
+            { italian: 'sembrare', english: 'seem', difficulty: 'hard', example: { italian: 'Sembra facile.', english: 'It seems easy.' }},
+            { italian: 'accorgersi', english: 'notice', alternatives: ['realize'], difficulty: 'hard', example: { italian: 'Mi accorgo dell\'errore.', english: 'I notice the mistake.' }},
+            { italian: 'permettere', english: 'allow', alternatives: ['permit'], difficulty: 'hard', example: { italian: 'Permetto l\'accesso.', english: 'I allow access.' }},
+            { italian: 'promettere', english: 'promise', difficulty: 'hard', example: { italian: 'Prometto di venire.', english: 'I promise to come.' }},
+            { italian: 'descrivere', english: 'describe', difficulty: 'hard', example: { italian: 'Descrivo la scena.', english: 'I describe the scene.' }},
+            { italian: 'spendere', english: 'spend', difficulty: 'hard', example: { italian: 'Spendo troppo.', english: 'I spend too much.' }},
+            { italian: 'comprendere', english: 'understand', alternatives: ['comprehend'], difficulty: 'hard', example: { italian: 'Comprendo la situazione.', english: 'I understand the situation.' }},
+            { italian: 'difendere', english: 'defend', difficulty: 'hard', example: { italian: 'Difendo i miei diritti.', english: 'I defend my rights.' }},
+            { italian: 'dipendere', english: 'depend', difficulty: 'hard', example: { italian: 'Dipendo da te.', english: 'I depend on you.' }},
+            { italian: 'esprimere', english: 'express', difficulty: 'hard', example: { italian: 'Esprimo la mia opinione.', english: 'I express my opinion.' }},
+            { italian: 'nascondere', english: 'hide', difficulty: 'hard', example: { italian: 'Nascondo il regalo.', english: 'I hide the gift.' }},
+            { italian: 'prevedere', english: 'predict', alternatives: ['foresee'], difficulty: 'hard', example: { italian: 'Prevedo il futuro.', english: 'I predict the future.' }},
+            { italian: 'proteggere', english: 'protect', difficulty: 'hard', example: { italian: 'Proteggo la famiglia.', english: 'I protect my family.' }},
+            { italian: 'sorridere', english: 'smile', difficulty: 'hard', example: { italian: 'Sorrido sempre.', english: 'I always smile.' }},
+            { italian: 'sorprendere', english: 'surprise', difficulty: 'hard', example: { italian: 'Sorprendo tutti.', english: 'I surprise everyone.' }},
+            { italian: 'tacere', english: 'be silent', alternatives: ['keep quiet'], difficulty: 'hard', example: { italian: 'Taccio durante la lezione.', english: 'I keep quiet during the lesson.' }},
+            { italian: 'temere', english: 'fear', difficulty: 'hard', example: { italian: 'Temo il buio.', english: 'I fear the dark.' }},
+            { italian: 'trascorrere', english: 'spend', alternatives: ['pass'], difficulty: 'hard', example: { italian: 'Trascorro il tempo qui.', english: 'I spend time here.' }},
+            { italian: 'vendere', english: 'sell', difficulty: 'hard', example: { italian: 'Vendo la macchina.', english: 'I sell the car.' }},
+            { italian: 'partire', english: 'leave', alternatives: ['depart'], difficulty: 'hard', example: { italian: 'Parto domani.', english: 'I leave tomorrow.' }},
+            { italian: 'offrire', english: 'offer', difficulty: 'hard', example: { italian: 'Offro un caffè.', english: 'I offer a coffee.' }},
+            { italian: 'coprire', english: 'cover', difficulty: 'hard', example: { italian: 'Copro il tavolo.', english: 'I cover the table.' }},
+            { italian: 'seguire', english: 'follow', difficulty: 'hard', example: { italian: 'Seguo le istruzioni.', english: 'I follow the instructions.' }},
+            { italian: 'sentire', english: 'hear', alternatives: ['feel'], difficulty: 'hard', example: { italian: 'Sento la musica.', english: 'I hear the music.' }},
+            { italian: 'restituire', english: 'return', alternatives: ['give back'], difficulty: 'hard', example: { italian: 'Restituisco il libro.', english: 'I return the book.' }},
+            { italian: 'costruire', english: 'build', difficulty: 'hard', example: { italian: 'Costruisco una casa.', english: 'I build a house.' }},
+            { italian: 'scoprire', english: 'discover', difficulty: 'hard', example: { italian: 'Scopro la verità.', english: 'I discover the truth.' }},
+            { italian: 'soffrire', english: 'suffer', difficulty: 'hard', example: { italian: 'Soffro il caldo.', english: 'I suffer from the heat.' }},
+            { italian: 'sparire', english: 'disappear', difficulty: 'hard', example: { italian: 'Sparisco nel nulla.', english: 'I disappear into nothing.' }},
+            { italian: 'salire', english: 'go up', alternatives: ['climb'], difficulty: 'hard', example: { italian: 'Salgo le scale.', english: 'I go up the stairs.' }},
+            { italian: 'scendere', english: 'go down', alternatives: ['descend'], difficulty: 'hard', example: { italian: 'Scendo dalla montagna.', english: 'I go down the mountain.' }},
+            { italian: 'riuscire', english: 'succeed', alternatives: ['manage'], difficulty: 'hard', example: { italian: 'Riesco a finire.', english: 'I manage to finish.' }},
+            { italian: 'fallire', english: 'fail', difficulty: 'hard', example: { italian: 'Fallisco l\'esame.', english: 'I fail the exam.' }},
+            { italian: 'trasferire', english: 'transfer', difficulty: 'hard', example: { italian: 'Trasferisco i dati.', english: 'I transfer the data.' }},
+            { italian: 'unire', english: 'unite', alternatives: ['join'], difficulty: 'hard', example: { italian: 'Unisco i pezzi.', english: 'I join the pieces.' }},
+            { italian: 'servire', english: 'serve', difficulty: 'hard', example: { italian: 'Servo il pranzo.', english: 'I serve lunch.' }},
+            { italian: 'reagire', english: 'react', difficulty: 'hard', example: { italian: 'Reagisco subito.', english: 'I react immediately.' }},
+            { italian: 'suggerire', english: 'suggest', difficulty: 'hard', example: { italian: 'Suggerisco un\'idea.', english: 'I suggest an idea.' }},
+            { italian: 'stabilire', english: 'establish', difficulty: 'hard', example: { italian: 'Stabilisco le regole.', english: 'I establish the rules.' }},
+            { italian: 'garantire', english: 'guarantee', difficulty: 'hard', example: { italian: 'Garantisco la qualità.', english: 'I guarantee the quality.' }},
+            { italian: 'investire', english: 'invest', difficulty: 'hard', example: { italian: 'Investo in azioni.', english: 'I invest in stocks.' }},
+            { italian: 'colpire', english: 'hit', alternatives: ['strike'], difficulty: 'hard', example: { italian: 'Colpisco la palla.', english: 'I hit the ball.' }},
+            { italian: 'riempire', english: 'fill', difficulty: 'hard', example: { italian: 'Riempio il bicchiere.', english: 'I fill the glass.' }},
+            { italian: 'desiderare', english: 'wish', alternatives: ['desire'], difficulty: 'normal', example: { italian: 'Desidero un gelato.', english: 'I wish for an ice cream.' }},
+            { italian: 'ballare', english: 'dance', difficulty: 'normal', example: { italian: 'Ballo tutta la notte.', english: 'I dance all night.' }},
+            { italian: 'cantare', english: 'sing', difficulty: 'easy', example: { italian: 'Canto una canzone.', english: 'I sing a song.' }},
+            { italian: 'nuotare', english: 'swim', difficulty: 'normal', example: { italian: 'Nuoto in piscina.', english: 'I swim in the pool.' }},
+            { italian: 'correre', english: 'run', difficulty: 'normal', example: { italian: 'Corro nel parco.', english: 'I run in the park.' }},
+            { italian: 'saltare', english: 'jump', difficulty: 'normal', example: { italian: 'Salto in alto.', english: 'I jump high.' }},
+            { italian: 'volare', english: 'fly', difficulty: 'normal', example: { italian: 'L\'uccello vola.', english: 'The bird flies.' }},
+            { italian: 'cadere', english: 'fall', difficulty: 'normal', example: { italian: 'Cado dalle scale.', english: 'I fall from the stairs.' }},
+            { italian: 'crescere', english: 'grow', difficulty: 'normal', example: { italian: 'I bambini crescono.', english: 'Children grow.' }},
+            { italian: 'nascere', english: 'be born', difficulty: 'normal', example: { italian: 'Nasco in Italia.', english: 'I am born in Italy.' }},
+            { italian: 'morire', english: 'die', difficulty: 'hard', example: { italian: 'Muoio di fame.', english: 'I am dying of hunger.' }},
+            { italian: 'ridere', english: 'laugh', difficulty: 'normal', example: { italian: 'Rido molto.', english: 'I laugh a lot.' }},
+            { italian: 'sorridere', english: 'smile', difficulty: 'normal', example: { italian: 'Sorrido sempre.', english: 'I always smile.' }},
+            { italian: 'gridare', english: 'shout', alternatives: ['scream'], difficulty: 'normal', example: { italian: 'Grido di gioia.', english: 'I shout with joy.' }},
+            { italian: 'sussurrare', english: 'whisper', difficulty: 'hard', example: { italian: 'Sussurro un segreto.', english: 'I whisper a secret.' }},
+            { italian: 'dormire', english: 'sleep', difficulty: 'easy', example: { italian: 'Dormo otto ore.', english: 'I sleep eight hours.' }},
+            { italian: 'sognare', english: 'dream', difficulty: 'normal', example: { italian: 'Sogno ad occhi aperti.', english: 'I daydream.' }},
+            { italian: 'svegliare', english: 'wake', alternatives: ['wake up'], difficulty: 'normal', example: { italian: 'Sveglio mio fratello.', english: 'I wake my brother.' }},
+            { italian: 'riposare', english: 'rest', difficulty: 'normal', example: { italian: 'Riposo sul divano.', english: 'I rest on the sofa.' }},
+            { italian: 'stancare', english: 'tire', alternatives: ['get tired'], difficulty: 'normal', example: { italian: 'Mi stanco facilmente.', english: 'I get tired easily.' }},
+            { italian: 'annoiare', english: 'bore', difficulty: 'normal', example: { italian: 'Mi annoio a casa.', english: 'I get bored at home.' }},
+            { italian: 'interessare', english: 'interest', difficulty: 'normal', example: { italian: 'Mi interessa la storia.', english: 'History interests me.' }},
+            { italian: 'piacere', english: 'like', alternatives: ['please'], difficulty: 'normal', example: { italian: 'Mi piace il caffè.', english: 'I like coffee.' }},
+            { italian: 'dispiacere', english: 'be sorry', alternatives: ['regret'], difficulty: 'hard', example: { italian: 'Mi dispiace molto.', english: 'I am very sorry.' }},
+            { italian: 'importare', english: 'matter', alternatives: ['care'], difficulty: 'normal', example: { italian: 'Non mi importa.', english: 'I don\'t care.' }},
+            { italian: 'bastare', english: 'be enough', difficulty: 'hard', example: { italian: 'Basta così.', english: 'That\'s enough.' }},
+            { italian: 'mancare', english: 'miss', alternatives: ['lack'], difficulty: 'normal', example: { italian: 'Mi manchi tanto.', english: 'I miss you so much.' }},
+            { italian: 'servire', english: 'serve', alternatives: ['need'], difficulty: 'normal', example: { italian: 'Mi serve un favore.', english: 'I need a favor.' }},
+            { italian: 'occorrere', english: 'need', alternatives: ['be necessary'], difficulty: 'hard', example: { italian: 'Occorre tempo.', english: 'Time is needed.' }},
+            { italian: 'bisognare', english: 'need', alternatives: ['must'], difficulty: 'hard', example: { italian: 'Bisogna studiare.', english: 'One must study.' }},
+            { italian: 'convenire', english: 'be convenient', alternatives: ['be worthwhile'], difficulty: 'hard', example: { italian: 'Conviene aspettare.', english: 'It is worthwhile to wait.' }},
+            { italian: 'succedere', english: 'happen', difficulty: 'normal', example: { italian: 'Succede sempre.', english: 'It always happens.' }},
+            { italian: 'accadere', english: 'happen', alternatives: ['occur'], difficulty: 'hard', example: { italian: 'Accade raramente.', english: 'It rarely happens.' }},
+            { italian: 'capitare', english: 'happen', alternatives: ['occur'], difficulty: 'hard', example: { italian: 'Capita a tutti.', english: 'It happens to everyone.' }},
+            { italian: 'sembrare', english: 'seem', difficulty: 'normal', example: { italian: 'Sembra facile.', english: 'It seems easy.' }},
+            { italian: 'parere', english: 'seem', alternatives: ['appear'], difficulty: 'hard', example: { italian: 'Mi pare giusto.', english: 'It seems right to me.' }},
+            { italian: 'risultare', english: 'result', alternatives: ['turn out'], difficulty: 'hard', example: { italian: 'Risulta difficile.', english: 'It turns out difficult.' }},
+            { italian: 'diventare', english: 'become', difficulty: 'normal', example: { italian: 'Divento medico.', english: 'I become a doctor.' }},
+            { italian: 'divenire', english: 'become', difficulty: 'hard', example: { italian: 'Diviene importante.', english: 'It becomes important.' }},
+            { italian: 'restare', english: 'stay', alternatives: ['remain'], difficulty: 'normal', example: { italian: 'Resto a casa.', english: 'I stay home.' }},
+            { italian: 'rimanere', english: 'remain', alternatives: ['stay'], difficulty: 'normal', example: { italian: 'Rimango qui.', english: 'I remain here.' }},
+            { italian: 'durare', english: 'last', difficulty: 'normal', example: { italian: 'Dura due ore.', english: 'It lasts two hours.' }},
+            { italian: 'continuare', english: 'continue', difficulty: 'normal', example: { italian: 'Continuo a lavorare.', english: 'I continue working.' }},
+            { italian: 'smettere', english: 'stop', alternatives: ['quit'], difficulty: 'normal', example: { italian: 'Smetto di fumare.', english: 'I stop smoking.' }},
+            { italian: 'cominciare', english: 'begin', alternatives: ['start'], difficulty: 'normal', example: { italian: 'Comincio domani.', english: 'I begin tomorrow.' }},
+            { italian: 'terminare', english: 'finish', alternatives: ['end'], difficulty: 'normal', example: { italian: 'Termino il lavoro.', english: 'I finish the work.' }},
+            { italian: 'completare', english: 'complete', difficulty: 'normal', example: { italian: 'Completo il modulo.', english: 'I complete the form.' }},
+            { italian: 'concludere', english: 'conclude', alternatives: ['finish'], difficulty: 'hard', example: { italian: 'Concludo l\'affare.', english: 'I conclude the deal.' }},
+            { italian: 'ripetere', english: 'repeat', difficulty: 'normal', example: { italian: 'Ripeto la frase.', english: 'I repeat the sentence.' }},
+            { italian: 'ricominciare', english: 'restart', alternatives: ['begin again'], difficulty: 'hard', example: { italian: 'Ricomincio da capo.', english: 'I restart from the beginning.' }},
+            { italian: 'tornare', english: 'return', alternatives: ['come back'], difficulty: 'normal', example: { italian: 'Torno presto.', english: 'I return soon.' }},
+            { italian: 'ritornare', english: 'return', alternatives: ['come back'], difficulty: 'hard', example: { italian: 'Ritorno domani.', english: 'I return tomorrow.' }},
+            { italian: 'partire', english: 'leave', alternatives: ['depart'], difficulty: 'normal', example: { italian: 'Parto alle otto.', english: 'I leave at eight.' }},
+            { italian: 'arrivare', english: 'arrive', difficulty: 'easy', example: { italian: 'Arrivo in ritardo.', english: 'I arrive late.' }},
+            { italian: 'raggiungere', english: 'reach', alternatives: ['arrive at'], difficulty: 'hard', example: { italian: 'Raggiungo la cima.', english: 'I reach the top.' }},
+            { italian: 'passare', english: 'pass', alternatives: ['spend'], difficulty: 'normal', example: { italian: 'Passo di qui.', english: 'I pass by here.' }},
+            { italian: 'attraversare', english: 'cross', difficulty: 'normal', example: { italian: 'Attraverso la strada.', english: 'I cross the street.' }},
+            { italian: 'superare', english: 'overcome', alternatives: ['pass'], difficulty: 'hard', example: { italian: 'Supero l\'esame.', english: 'I pass the exam.' }},
+            { italian: 'seguire', english: 'follow', difficulty: 'normal', example: { italian: 'Seguo le regole.', english: 'I follow the rules.' }},
+            { italian: 'inseguire', english: 'chase', alternatives: ['pursue'], difficulty: 'hard', example: { italian: 'Inseguo il ladro.', english: 'I chase the thief.' }},
+            { italian: 'precedere', english: 'precede', difficulty: 'hard', example: { italian: 'Precedo il gruppo.', english: 'I precede the group.' }},
+            { italian: 'accompagnare', english: 'accompany', difficulty: 'normal', example: { italian: 'Accompagno mia madre.', english: 'I accompany my mother.' }},
+            { italian: 'portare', english: 'bring', alternatives: ['carry', 'wear'], difficulty: 'easy', example: { italian: 'Porto la borsa.', english: 'I carry the bag.' }},
+        ];
+
+        let currentQuestions = [];
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let answered = false;
+        let currentDifficulty = 'normal';
+
+        // タブ切り替え
+        function switchTab(tabName) {
+            // タブボタンのアクティブ状態を更新
+            const tabButtons = document.querySelectorAll('.tab-button');
+            tabButtons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            // タブコンテンツの表示を切り替え
+            const tabContents = document.querySelectorAll('.tab-content');
+            tabContents.forEach(content => content.classList.remove('active'));
+            
+            if (tabName === 'play') {
+                document.getElementById('play-tab').classList.add('active');
+            } else if (tabName === 'practice') {
+                document.getElementById('practice-tab').classList.add('active');
+                generateVerbList();
+            }
+        }
+
+        // 動詞リストを生成
+        function generateVerbList() {
+            const container = document.getElementById('verb-list-container');
+            
+            // 既に生成済みならスキップ
+            if (container.children.length > 0) return;
+
+            // 動詞を語尾で分類
+            const areVerbs = allVerbs.filter(v => v.italian.endsWith('are')).sort((a, b) => a.italian.localeCompare(b.italian));
+            const ereVerbs = allVerbs.filter(v => v.italian.endsWith('ere')).sort((a, b) => a.italian.localeCompare(b.italian));
+            const ireVerbs = allVerbs.filter(v => v.italian.endsWith('ire')).sort((a, b) => a.italian.localeCompare(b.italian));
+
+            // -ARE動詞
+            const areSection = document.createElement('div');
+            areSection.className = 'verb-category';
+            areSection.innerHTML = `
+                <h3>-ARE Verbi (${areVerbs.length})</h3>
+                <div class="verb-grid">
+                    ${areVerbs.map(v => `
+                        <div class="verb-item">
+                            <div class="verb-italian">${v.italian}</div>
+                            <div class="verb-english">to ${v.english}</div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+            container.appendChild(areSection);
+
+            // -ERE動詞
+            const ereSection = document.createElement('div');
+            ereSection.className = 'verb-category';
+            ereSection.innerHTML = `
+                <h3>-ERE Verbi (${ereVerbs.length})</h3>
+                <div class="verb-grid">
+                    ${ereVerbs.map(v => `
+                        <div class="verb-item">
+                            <div class="verb-italian">${v.italian}</div>
+                            <div class="verb-english">to ${v.english}</div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+            container.appendChild(ereSection);
+
+            // -IRE動詞
+            const ireSection = document.createElement('div');
+            ireSection.className = 'verb-category';
+            ireSection.innerHTML = `
+                <h3>-IRE Verbi (${ireVerbs.length})</h3>
+                <div class="verb-grid">
+                    ${ireVerbs.map(v => `
+                        <div class="verb-item">
+                            <div class="verb-italian">${v.italian}</div>
+                            <div class="verb-english">to ${v.english}</div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+            container.appendChild(ireSection);
+        }
+
+        function shuffleArray(array) {
+            const shuffled = [...array];
+            for (let i = shuffled.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+            }
+            return shuffled;
+        }
+
+        function startQuiz(difficulty) {
+            currentDifficulty = difficulty;
+            
+            // 難易度に応じて動詞を選択
+            let verbPool = [];
+            if (difficulty === 'easy') {
+                verbPool = allVerbs.filter(v => v.difficulty === 'easy');
+            } else if (difficulty === 'normal') {
+                verbPool = allVerbs.filter(v => v.difficulty === 'easy' || v.difficulty === 'normal');
+            } else {
+                verbPool = allVerbs; // hard includes all
+            }
+            
+            // ランダムに10問選択
+            currentQuestions = shuffleArray(verbPool).slice(0, 10);
+            currentQuestionIndex = 0;
+            score = 0;
+            answered = false;
+
+            // 画面切り替え
+            document.getElementById('start-screen').style.display = 'none';
+            document.getElementById('quiz-screen').style.display = 'block';
+            document.getElementById('result-screen').style.display = 'none';
+
+            // 最初の問題を表示
+            showQuestion();
+        }
+
+        function showQuestion() {
+            const question = currentQuestions[currentQuestionIndex];
+            
+            document.getElementById('question-num').textContent = currentQuestionIndex + 1;
+            document.getElementById('italian-verb').textContent = question.italian;
+            document.getElementById('answer-input').value = '';
+            document.getElementById('answer-input').className = '';
+            document.querySelector('.input-with-prefix').className = 'input-with-prefix';
+            document.getElementById('answer-input').disabled = false;
+            document.getElementById('feedback').className = 'feedback';
+            document.getElementById('submit-btn').style.display = 'inline-block';
+            
+            answered = false;
+
+            // プログレス更新
+            document.getElementById('current-question').textContent = currentQuestionIndex + 1;
+            document.getElementById('current-score').textContent = score;
+
+            // 携帯でも自動フォーカス（少し遅延させる）
+            setTimeout(() => {
+                const input = document.getElementById('answer-input');
+                input.focus();
+                // iOSでキーボードを表示
+                if (/iPhone|iPad|iPod/.test(navigator.userAgent)) {
+                    input.click();
+                }
+            }, 100);
+        }
+
+        function checkAnswer() {
+            if (answered) return;
+
+            const question = currentQuestions[currentQuestionIndex];
+            const userAnswer = document.getElementById('answer-input').value.trim().toLowerCase();
+            const inputWrapper = document.querySelector('.input-with-prefix');
+            const feedback = document.getElementById('feedback');
+
+            // 正解チェック（"to"なしで比較）
+            const correctAnswers = [question.english.toLowerCase()];
+            if (question.alternatives) {
+                correctAnswers.push(...question.alternatives.map(a => a.toLowerCase()));
+            }
+            
+            const isCorrect = correctAnswers.includes(userAnswer);
+
+            answered = true;
+            document.getElementById('answer-input').disabled = true;
+            document.getElementById('submit-btn').style.display = 'none';
+
+            if (isCorrect) {
+                score++;
+                inputWrapper.classList.add('correct');
+                feedback.classList.add('correct');
+                document.getElementById('feedback-icon').textContent = '○';
+                document.getElementById('correct-answer').textContent = 'Corretto!';
+            } else {
+                inputWrapper.classList.add('incorrect');
+                feedback.classList.add('incorrect');
+                document.getElementById('feedback-icon').textContent = '✕';
+                document.getElementById('correct-answer').textContent = `Risposta corretta: to ${question.english}`;
+            }
+
+            // 例文を表示
+            document.getElementById('example-italian').textContent = question.example.italian;
+            document.getElementById('example-english').textContent = question.example.english;
+
+            // スコア更新
+            document.getElementById('current-score').textContent = score;
+        }
+
+        function nextQuestion() {
+            currentQuestionIndex++;
+
+            if (currentQuestionIndex < currentQuestions.length) {
+                showQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function showResults() {
+            document.getElementById('quiz-screen').style.display = 'none';
+            document.getElementById('result-screen').style.display = 'block';
+
+            const finalScore = `${score}/10`;
+            document.getElementById('final-score').textContent = finalScore;
+            document.getElementById('correct-count').textContent = score;
+            document.getElementById('incorrect-count').textContent = 10 - score;
+
+            // メッセージ
+            let message = '';
+            if (score === 10) {
+                message = 'Perfetto! Eccellente!';
+            } else if (score >= 8) {
+                message = 'Molto bene!';
+            } else if (score >= 6) {
+                message = 'Buon lavoro!';
+            } else if (score >= 4) {
+                message = 'Continua a studiare!';
+            } else {
+                message = 'Riprova ancora!';
+            }
+            document.getElementById('score-message').textContent = message;
+        }
+
+        function restartQuiz() {
+            startQuiz(currentDifficulty);
+        }
+
+        function endQuiz() {
+            document.getElementById('result-screen').style.display = 'none';
+            document.getElementById('start-screen').style.display = 'block';
+            document.getElementById('current-question').textContent = '0';
+            document.getElementById('current-score').textContent = '0';
+        }
+
+        // Enterキーで送信 & 次へ
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                if (!answered) {
+                    checkAnswer();
+                } else {
+                    nextQuestion();
+                }
+            }
+        });
+    </script>
+</body>
+</html>
